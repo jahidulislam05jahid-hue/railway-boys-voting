@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071a2b">
+<title>Best Jersey Award 2026 | Railway Boys Club</title>
+<style>
+:root{--navy:#071a2b;--navy2:#0d2940;--gold:#f5c451;--cream:#f7f8fb;--ink:#132238;--muted:#66758a;--line:#e5eaf0;--green:#16845b}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+.hero{background:radial-gradient(circle at 80% 0%,#1d5270 0,transparent 34%),linear-gradient(135deg,#061522,#0d2940 65%,#123b52);color:white;padding:25px 18px 32px;text-align:center}
+.brand{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto 18px}.brand img{width:62px;height:62px;object-fit:contain;border-radius:50%;background:#fff;border:2px solid var(--gold)}.brand small{display:block;color:#d7e3ec;letter-spacing:2px;font-weight:700;font-size:10px}
+h1{font-size:clamp(27px,6vw,48px);line-height:1.05;margin:12px 0 8px;letter-spacing:.5px}.sub{color:#d5e2ec;margin:0;font-size:14px}.ribbon{display:inline-block;margin-top:17px;padding:7px 13px;border:1px solid #d8b65c;border-radius:30px;color:#ffdf86;font-size:11px;letter-spacing:1.5px;font-weight:800}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 50px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:-2px}.stat{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center;box-shadow:0 4px 16px #10263b08}.stat strong{display:block;font-size:22px;color:#0b2b43}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.7px}
+.notice{margin:18px 0;background:#fff9e8;border:1px solid #f1dfad;color:#725719;border-radius:12px;padding:12px 14px;font-size:13px;line-height:1.5}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 0 14px}.section-head h2{margin:0;font-size:22px;color:#102b42}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 5px 18px #0b23350b;transition:.18s}.card.selected{outline:3px solid var(--gold);border-color:var(--gold)}.photo{aspect-ratio:4/5;background:#e8edf2;position:relative}.photo img{width:100%;height:100%;object-fit:cover;display:block}.number{position:absolute;top:10px;left:10px;background:#071a2be8;color:white;border:1px solid #ffffff55;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:900;letter-spacing:1px}.cardbody{padding:12px}.cardbody h3{font-size:14px;margin:0 0 8px}.vote-count{font-size:12px;color:var(--muted);margin-bottom:10px}.vote-btn{border:0;border-radius:9px;background:var(--navy2);color:white;width:100%;padding:11px;font-size:13px;font-weight:800;cursor:pointer}.vote-btn:disabled{opacity:.55;cursor:not-allowed}.vote-btn.chosen{background:var(--green)}
+.results{margin-top:30px;background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.results h2{margin:0 0 5px;font-size:20px}.results .hint{font-size:12px;color:var(--muted);margin:0 0 18px}.result-row{display:grid;grid-template-columns:44px 1fr 65px;gap:10px;align-items:center;margin:13px 0}.result-label{font-size:12px;font-weight:800}.bar-bg{height:10px;background:#edf1f5;border-radius:20px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#c69a35,#f2cb69);border-radius:20px;min-width:0}.result-num{text-align:right;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+footer{text-align:center;padding:26px 12px;color:#8190a1;font-size:11px}.modal{position:fixed;inset:0;background:#061522b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}.modal.show{display:flex}.dialog{background:white;border-radius:18px;max-width:420px;width:100%;padding:22px;box-shadow:0 20px 60px #0004}.dialog h3{margin:0 0 8px}.dialog p{font-size:13px;line-height:1.55;color:#536477}.dialog button{width:100%;border:0;border-radius:10px;background:var(--navy2);color:white;padding:12px;font-weight:800;margin-top:8px;cursor:pointer}.status{font-size:12px;color:#b7c6d2;margin-top:12px;min-height:18px}
+.admin{margin-top:22px;text-align:center}.admin button{background:transparent;border:1px solid #d6dee7;color:#64748b;border-radius:8px;padding:8px 12px;font-size:11px}
+.admin-panel{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}.admin-panel.show{display:block}.admin-panel input{padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;margin:5px 0}.admin-panel button{padding:10px 12px;border:0;border-radius:8px;background:var(--navy2);color:#fff;margin:5px;cursor:pointer}
+@media(max-width:850px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wrap{padding:16px 11px 35px}.stats{gap:7px}.stat{padding:11px 5px}.stat strong{font-size:19px}.stat span{font-size:9px}.cardbody{padding:9px}.vote-btn{padding:10px 5px;font-size:12px}.section-head h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="hero">
+ <div class="brand"><img src="assets/railway-boys-logo.jpg" alt="Railway Boys Club logo"><div><b>RAILWAY BOYS CLUB</b><small>OFFICIAL COMMUNITY POLL</small></div></div>
+ <div class="ribbon">10-DAY PUBLIC VOTING</div>
+ <h1>BEST JERSEY<br>AWARD 2026</h1>
+ <p class="sub">Vote for your favourite football jersey</p>
+</header>
+<main class="wrap">
+ <div class="stats">
+  <div class="stat"><strong id="totalVotes">—</strong><span>Total Votes</span></div>
+  <div class="stat"><strong id="remaining">—</strong><span>Time Remaining</span></div>
+  <div class="stat"><strong id="status">Loading</strong><span>Voting Status</span></div>
+ </div>
+ <div class="notice" id="notice">Loading voting information…</div>
+ <div class="section-head"><div><h2>Choose Your Favourite</h2><p>Select one jersey image and cast your vote.</p></div></div>
+ <div class="grid" id="candidates"></div>
+ <section class="results"><h2>Live Vote Results</h2><p class="hint">Vote counts update automatically. Every participant is displayed by number only.</p><div id="resultsList">Waiting for live results…</div></section>
+ <div class="admin"><button id="adminToggle">Administrator access</button><div class="admin-panel" id="adminPanel">
+  <h3>Admin dashboard</h3><input id="adminEmail" type="email" placeholder="Admin email"><input id="adminPassword" type="password" placeholder="Password">
+  <button id="adminLogin">Sign in</button><button id="adminClose" style="display:none">Close voting now</button><button id="adminLogout" style="display:none">Sign out</button><div id="adminMessage" class="status"></div>
+ </div></div>
+</main>
+<footer>Organised by RAILWAY BOYS CLUB · Best Jersey Award 2026</footer>
+<div class="modal" id="confirmModal"><div class="dialog"><h3>Confirm your vote</h3><p id="confirmText">You can vote only once from this browser. Your vote cannot be changed after submission.</p><button id="confirmVote">Confirm Vote</button><button id="cancelVote" style="background:#e9eef3;color:#25364a">Cancel</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* SETUP: paste your Supabase Project URL and anon/public key below. */
+const SUPABASE_URL = "https://fybjhqzywaitknteumtg.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Xo5bxLul2vyyrRFQWSuI7Q_ZV_sgrE6";
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
+const candidates = Array.from({length:14},(_,i)=>({id:i+1,label:String(i+1).padStart(2,"0"),image:`assets/candidate-${String(i+1).padStart(2,"0")}.jpg`}));
+let selectedId=null, pollState=null, counts={}, adminSession=null;
+const $=id=>document.getElementById(id);
+function voterToken(){let t=localStorage.getItem("rbc_best_jersey_voter");if(!t){t=crypto.randomUUID();localStorage.setItem("rbc_best_jersey_voter",t)}return t}
+function fmt(n){return Number(n||0).toLocaleString("en-US")}
+function renderCards(){
+ const voted=localStorage.getItem("rbc_best_jersey_voted")==="yes";
+ $("candidates").innerHTML=candidates.map(c=>`<article class="card ${selectedId===c.id?"selected":""}" data-id="${c.id}"><div class="photo"><img src="${c.image}" alt="Jersey candidate ${c.label}" loading="lazy"><span class="number">#${c.label}</span></div><div class="cardbody"><h3>JERSEY ${c.label}</h3><div class="vote-count">${fmt(counts[c.id]||0)} votes</div><button class="vote-btn ${voted&&localStorage.getItem("rbc_best_jersey_choice")==c.id?"chosen":""}" data-vote="${c.id}" ${voted||!canVote()?"disabled":""}>${voted&&localStorage.getItem("rbc_best_jersey_choice")==c.id?"Your Vote":voted?"Already Voted":"Vote for this jersey"}</button></div></article>`).join("");
+ $("candidates").querySelectorAll("[data-vote]").forEach(b=>b.addEventListener("click",()=>{selectedId=Number(b.dataset.vote);$("confirmText").textContent=`You selected JERSEY ${String(selectedId).padStart(2,"0")}. You can vote only once from this browser. Your vote cannot be changed.`;$("confirmModal").classList.add("show")}));
+}
+function canVote(){return !!pollState?.is_open && Date.now()<new Date(pollState.closes_at).getTime()}
+function renderResults(){
+ const total=Object.values(counts).reduce((a,b)=>a+Number(b),0);$("totalVotes").textContent=fmt(total);
+ const max=Math.max(1,...Object.values(counts).map(Number));
+ $("resultsList").innerHTML=candidates.map(c=>`<div class="result-row"><div class="result-label">#${c.label}</div><div class="bar-bg"><div class="bar" style="width:${(Number(counts[c.id]||0)/max)*100}%"></div></div><div class="result-num">${fmt(counts[c.id]||0)}</div></div>`).join("");
+}
+function renderState(){
+ const open=canVote();$("status").textContent=open?"OPEN":"CLOSED";
+ if(pollState){const end=new Date(pollState.closes_at);$("remaining").textContent=open?timeLeft(end):"Ended";$("notice").textContent=open?`Voting is open until ${end.toLocaleString()}. One vote per device/browser. Please choose carefully.`:"Voting is closed. Thank you to everyone who participated."}
+ renderCards();
+}
+function timeLeft(end){let ms=Math.max(0,end-Date.now());let d=Math.floor(ms/86400000),h=Math.floor(ms%86400000/3600000),m=Math.floor(ms%3600000/60000);return `${d}d ${h}h ${m}m`}
+async function refresh(){
+ if(!db){$("notice").textContent="Website preview only: connect the Supabase project by adding its URL and public anon key in index.html, then run supabase_setup.sql. Live voting is not active yet."; $("status").textContent="SETUP";$("remaining").textContent="—";return}
+ const [s,c]=await Promise.all([db.rpc("get_poll_state"),db.rpc("get_vote_counts")]);
+ if(s.error||c.error){$("notice").textContent="Database connection error. Check the Supabase setup and public keys.";console.error(s.error,c.error);return}
+ pollState=s.data;counts={};(c.data||[]).forEach(r=>counts[r.candidate_id]=Number(r.vote_count));
+ renderState();renderResults();
+}
+$("confirmVote").onclick=async()=>{
+ if(!db||!canVote()){alert("Voting is not currently open.");return}
+ if(localStorage.getItem("rbc_best_jersey_voted")==="yes"){alert("You have already voted from this browser.");$("confirmModal").classList.remove("show");return}
+ $("confirmVote").disabled=true;$("confirmVote").textContent="Submitting…";
+ const {data,error}=await db.rpc("cast_vote",{p_candidate_id:selectedId,p_voter_token:voterToken()});
+ $("confirmVote").disabled=false;$("confirmVote").textContent="Confirm Vote";$("confirmModal").classList.remove("show");
+ if(error){alert("Vote could not be submitted: "+error.message);return}
+ localStorage.setItem("rbc_best_jersey_voted","yes");localStorage.setItem("rbc_best_jersey_choice",String(selectedId));alert("Your vote has been recorded. Thank you!");await refresh();
+};
+$("cancelVote").onclick=()=>$("confirmModal").classList.remove("show");
+$("adminToggle").onclick=()=>$("adminPanel").classList.toggle("show");
+$("adminLogin").onclick=async()=>{
+ if(!db)return;const {data,error}=await db.auth.signInWithPassword({email:$("adminEmail").value,password:$("adminPassword").value});
+ if(error){$("adminMessage").textContent=error.message;return}adminSession=data.session;$("adminMessage").textContent="Signed in."; $("adminClose").style.display="inline-block";$("adminLogout").style.display="inline-block";
+ const r=await db.rpc("get_admin_results");if(!r.error)$("adminMessage").textContent=`Signed in. Secure admin report loaded (${r.data.length} candidates).`;
+};
+$("adminClose").onclick=async()=>{const {error}=await db.rpc("close_poll");$("adminMessage").textContent=error?error.message:"Voting closed.";await refresh()};
+$("adminLogout").onclick=async()=>{await db.auth.signOut();adminSession=null;$("adminClose").style.display="none";$("adminLogout").style.display="none";$("adminMessage").textContent="Signed out."};
+if(db){refresh();setInterval(refresh,15000);setInterval(()=>{if(pollState)renderState()},30000)}else{renderCards();refresh()}
+</script>
+</body></html>
