@@ -22,7 +22,7 @@ footer{text-align:center;padding:26px 12px;color:#8190a1;font-size:11px}.modal{p
 </head>
 <body>
 <header class="hero">
- <div class="brand"><img src="assets/railway-boys-logo.jpg" alt="Railway Boys Club logo"><div><b>RAILWAY BOYS CLUB</b><small>OFFICIAL COMMUNITY POLL</small></div></div>
+ <div class="brand"><img src="railway-boys-logo.jpg" alt="Railway Boys Club logo"><div><b>RAILWAY BOYS CLUB</b><small>OFFICIAL COMMUNITY POLL</small></div></div>
  <div class="ribbon">10-DAY PUBLIC VOTING</div>
  <h1>BEST JERSEY<br>AWARD 2026</h1>
  <p class="sub">Vote for your favourite football jersey</p>
@@ -51,7 +51,7 @@ const SUPABASE_URL = "https://fybjhqzywaitknteumtg.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_Xo5bxLul2vyyrRFQWSuI7Q_ZV_sgrE6";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
-const candidates = Array.from({length:14},(_,i)=>({id:i+1,label:String(i+1).padStart(2,"0"),image:`assets/candidate-${String(i+1).padStart(2,"0")}.jpg`}));
+const candidates = Array.from({length:14},(_,i)=>({id:i+1,label:String(i+1).padStart(2,"0"),image:`candidate-${String(i+1).padStart(2,"0")}.jpg`}));
 let selectedId=null, pollState=null, counts={}, adminSession=null;
 const $=id=>document.getElementById(id);
 function voterToken(){let t=localStorage.getItem("rbc_best_jersey_voter");if(!t){t=crypto.randomUUID();localStorage.setItem("rbc_best_jersey_voter",t)}return t}
